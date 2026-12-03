@@ -51,7 +51,7 @@ jobs:
 
     name: ojs
     steps:
-      - uses: pkp/pkp-github-actions@v1
+      - uses: jardakotesovec/pkp-github-actions@chrome157-skip-33-test
         with:
           node_version: 12
           dataset_branch: 'stable-3_3_0'
