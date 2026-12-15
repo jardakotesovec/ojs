@@ -7,6 +7,8 @@ name: submodule-update
 run-name: Submodule update (${{ github.ref_name }})
 
 on:
+  push:
+    branches: [i14035-test]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -23,9 +25,10 @@ permissions:
 
 jobs:
   update:
-    if: github.ref_name == 'main'
+    if: github.ref_name == 'i14035-test'
     runs-on: ubuntu-24.04
     steps:
-      - uses: pkp/pkp-github-actions/submodule-update@v1
+      - uses: jardakotesovec/pkp-github-actions/submodule-update@i14035
         with:
+          library_branch: main
           dry_run: ${{ inputs.dry_run }}
