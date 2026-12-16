@@ -10,11 +10,6 @@ on:
   push:
     branches: [i14035-test]
   workflow_dispatch:
-    inputs:
-      dry_run:
-        description: Only report what would be committed
-        type: boolean
-        default: false
 
 concurrency:
   group: submodule-update-${{ github.ref_name }}
@@ -31,4 +26,3 @@ jobs:
       - uses: jardakotesovec/pkp-github-actions/submodule-update@i14035
         with:
           library_branch: main
-          dry_run: ${{ inputs.dry_run }}
